@@ -1,0 +1,11 @@
+<div class="search-container">
+  <input type="text"
+         [(ngModel)]="searchValue"
+         (keyup.enter)="onSearch()"
+         placeholder="Поиск товаров..."
+         class="search-input" />
+  <button (click)="onSearch()"
+          class="search-button">
+    Найти
+  </button>
+</div>

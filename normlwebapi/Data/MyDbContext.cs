@@ -144,6 +144,10 @@ namespace normlwebapi.Data
                     CharacteristicValue = "6.7"
                 }
             );
+            modelBuilder.Entity<UserRole>().HasData(
+                new UserRole() { Id = 1, RoleName = "User" },
+                new UserRole() { Id = 2, RoleName = "Admin" }
+            );
         }
     }
 }

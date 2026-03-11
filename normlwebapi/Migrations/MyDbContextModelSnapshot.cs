@@ -299,6 +299,18 @@ namespace normlwebapi.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("UserRoles");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            RoleName = "User"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            RoleName = "Admin"
+                        });
                 });
 
             modelBuilder.Entity("normlwebapi.Models.Product", b =>

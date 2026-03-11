@@ -1,0 +1,67 @@
+<div class="product-container">
+  @if (isLoading) {
+  <div class="loading">Загрузка товара...</div>
+  } @else if (product) {
+  <div class="breadcrumbs">
+    <a routerLink="/">Главная</a> >
+    <a [routerLink]="['/catalog']">Каталог</a> >
+    <span>{{ product.productName }}</span>
+  </div>
+
+  <div class="product-content">
+    <div class="product-image">
+      <img [src]="product.imageUrl || 'assets/no-image.png'"
+           [alt]="product.productName" />
+    </div>
+    <div class="product-details">
+      <h1 class="product-title">{{ product.productName }}</h1>
+
+      <div class="product-meta">
+        <span class="category">Категория: {{ product.categoryName }}</span>
+        <span class="manufacturer">Производитель: {{ product.manufacturerName }}</span>
+        <span class="rating">Рейтинг: {{ product.rate }}/5</span>
+      </div>
+
+      <div class="product-price">
+        Цена: {{ product.price | number }} ₽
+      </div>
+      <div class="quantity-selector">
+        <app-custom-input label="Количество"
+                          type="number"
+                          [(ngModel)]="quantity"
+                          [errorMessage]="quantity < 1 ? 'Минимальное количество 1' : ''" />
+      </div>
+
+      <button class="add-to-cart-btn"
+              (click)="addToCart()"
+              [disabled]="quantity < 1">
+        Добавить в корзину
+      </button>
+      @if (product.characteristics?.length) {
+      <div class="characteristics">
+        <h3>Характеристики</h3>
+        <div class="chars-grid">
+          @for (char of product.characteristics; track char.id) {
+          <div class="char-item">
+            <span class="char-name">{{ char.characteristicName }}:</span>
+            <span class="char-value">{{ char.characteristicValue }}</span>
+          </div>
+          }
+        </div>
+      </div>
+      }
+      @if (product.description) {
+      <div class="description">
+        <h3>Описание</h3>
+        <p>{{ product.description }}</p>
+      </div>
+      }
+    </div>
+  </div>
+  } @else {
+  <div class="not-found">
+    <h2>Товар не найден</h2>
+    <a routerLink="/catalog" class="back-link">Вернуться к каталогу</a>
+  </div>
+  }
+</div>

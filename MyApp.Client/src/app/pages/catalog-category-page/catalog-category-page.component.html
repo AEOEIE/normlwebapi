@@ -1,0 +1,15 @@
+<app-header></app-header>
+
+<div class="container">
+  <tui-breadcrumbs size="l" class="breadcrumbs">
+    <ng-container *ngFor="let item of items">
+      <a *tuiItem tuiLink [routerLink]="item.routerLink">
+        {{ item.caption }}
+      </a>
+    </ng-container>
+  </tui-breadcrumbs>
+
+  <h1 class="page-title">Категории товаров</h1>
+
+  <app-catalog-categories-list></app-catalog-categories-list>
+</div>
